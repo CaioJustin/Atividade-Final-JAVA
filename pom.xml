@@ -16,10 +16,18 @@
 
    <dependencies>
     <!-- Source: https://mvnrepository.com/artifact/com.mysql/mysql-connector-j -->
+    <!-- Importando o JDBC-->
 <dependency>
     <groupId>com.mysql</groupId>
     <artifactId>mysql-connector-j</artifactId>
     <version>26.10.0</version>
+</dependency>
+
+<!-- Importando o DotEnv-->
+<dependency>
+    <groupId>io.github.cdimascio</groupId>
+    <artifactId>dotenv-java</artifactId>
+    <version>3.0.0</version>
 </dependency>
 
 
