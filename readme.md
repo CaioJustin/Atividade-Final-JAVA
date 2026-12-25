@@ -2,7 +2,7 @@
     Modificação de Projeto Feito no senai Dendenzeiros dessa vez utilizando a linguagem
     java 
 
-## Tecnologia utilizadas
+## Tecnologia & Ferramentas utilizadas
     -Linguagem java
     -Mysql
     -JDBC
@@ -12,3 +12,8 @@
     
 
 ## Telas
+
+## Status do Projeto
+
+## Observação 
+    Esse projeto foi 
