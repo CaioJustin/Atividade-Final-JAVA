@@ -1,6 +1,6 @@
 # Projeto Java IOT
     Modificação de Projeto Feito no senai Dendenzeiros dessa vez utilizando a linguagem
-    java 
+    java e conectado ao banco de dados mysql 
 
 ## Tecnologia & Ferramentas utilizadas
     -Linguagem java
@@ -9,7 +9,10 @@
 
 # Funcionalidade
      Essa aplcação permite fazer **CRUD** dos seguintes item da lista 
-    
+        Caminhão 
+        funcionario
+        manutenção 
+        
 
 ## Telas
 
