@@ -10,42 +10,48 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
-import  java.awt.GridLayout;
+import java.awt.GridLayout;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
-
 public class views extends JFrame {
 
-   ViewImagePanel ViewImagePane = new ViewImagePanel(new BorderLayout());
-    public void CriandoPanelComImagem(){
-        InputStream arquivo =getClass().getResourceAsStream("/Images/TelaPrincipalimg.webp");
-        if(arquivo ==null){
-            System.out.printf("\nImagem não encontradas");
-            return ;
-        }else{
-            try{
-            BufferedImage imagem =ImageIO.read(arquivo);
+    ViewImagePanel ViewImagePane = new ViewImagePanel(new BorderLayout());
+
+    public void CriandoPanelComImagem() {
+        InputStream arquivo = getClass().getResourceAsStream("/Images/TelaPrincipalimg.png");
+       
+        if (arquivo == null) {
+        System.out.println("Imagem não encontrada!");
+        return;
+    }
+
+        try {
+            BufferedImage imagem = ImageIO.read(arquivo);
+
+            if(imagem ==null){
+                System.out.println("essa imagem esta vazia ");
+            }
+            
             ViewImagePane.setImage(imagem);
-        }catch(IOException e){
-                System.out.println("Error de :"+e.getMessage());
-        };
+        } catch (IOException e) {
+            System.out.println("Error de :" + e.getMessage());
         }
+        ;
 
 
     }
-
 
     public views() {
         super("JAVA IOT | Tela Principal |");
         setSize(800, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-   
-      CriandoPanelComImagem();
-        
-        ViewImagePane.add(JPanelButton,BorderLayout.WEST);
+
+        CriandoPanelComImagem();
+
+        ViewImagePane.add(JPanelButton, BorderLayout.WEST);
         add_botao_arraylist();
 
         add(ViewImagePane);
@@ -67,9 +73,9 @@ public class views extends JFrame {
     ArrayList<JButton> arraybotao = new ArrayList<>();
 
     JPanel JPanelButton = new JPanel();
- 
+
     public void add_botao_arraylist() {
-        GridLayout layoutbutton = new GridLayout(0,1);
+        GridLayout layoutbutton = new GridLayout(0, 1);
         JPanelButton.setLayout(layoutbutton);
 
         arraybotao.add(BFuncionario);
@@ -85,15 +91,12 @@ public class views extends JFrame {
         for (JButton botao : arraybotao) {
             botao.setBackground(Color.ORANGE);
             botao.setForeground(Color.WHITE);
-            botao.setPreferredSize(new  Dimension(150,20));
+            botao.setPreferredSize(new Dimension(150, 20));
             botao.setFont(new Font("Serif", Font.BOLD, 20));
             JPanelButton.add(botao);
-        };
+        }
+        ;
 
     }
-
-    
-
-
 
 }
