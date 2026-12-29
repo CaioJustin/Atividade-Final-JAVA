@@ -5,26 +5,51 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.util.ArrayList;
 
+import javax.imageio.ImageIO;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import  java.awt.GridLayout;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+
 
 public class views extends JFrame {
 
-    JPanel painelPriPanel = new JPanel();
+   ViewImagePanel ViewImagePane = new ViewImagePanel(new BorderLayout());
+    public void CriandoPanelComImagem(){
+        InputStream arquivo =getClass().getResourceAsStream("/Images/TelaPrincipalimg.webp");
+        if(arquivo ==null){
+            System.out.printf("\nImagem não encontradas");
+            return ;
+        }else{
+            try{
+            BufferedImage imagem =ImageIO.read(arquivo);
+            ViewImagePane.setImage(imagem);
+        }catch(IOException e){
+                System.out.println("Error de :"+e.getMessage());
+        };
+        }
+
+
+    }
+
 
     public views() {
         super("JAVA IOT | Tela Principal |");
-        painelPriPanel.setLayout(new BorderLayout());
         setSize(800, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+   
+      CriandoPanelComImagem();
         
-        painelPriPanel.add(JPanelButton,BorderLayout.WEST);
-        add(painelPriPanel);
+        ViewImagePane.add(JPanelButton,BorderLayout.WEST);
         add_botao_arraylist();
+
+        add(ViewImagePane);
+
         setVisible(true);
     }
 
